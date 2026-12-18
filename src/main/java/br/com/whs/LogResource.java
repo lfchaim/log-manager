@@ -35,8 +35,6 @@ public class LogResource {
     	// Recupera ou gera o Trace ID
         String traceId = request.traceId();
         
-        System.out.println("MESSAGE: "+request.errorMessage());
-
         if (traceId == null || traceId.isBlank()) {
             traceId = UUID.randomUUID().toString();
         }
