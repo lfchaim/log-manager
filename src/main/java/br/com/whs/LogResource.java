@@ -34,6 +34,8 @@ public class LogResource {
     	
     	// Recupera ou gera o Trace ID
         String traceId = request.traceId();
+        
+        System.out.println("MESSAGE: "+request.errorMessage());
 
         if (traceId == null || traceId.isBlank()) {
             traceId = UUID.randomUUID().toString();
@@ -51,6 +53,15 @@ public class LogResource {
         logData.put("trace-id", traceId);
 
         String json = objectMapper.writeValueAsString(logData);
+        
+        System.out.println("TESTE 2 - Objeto original:");
+        System.out.println(request.errorMessage());
+
+        System.out.println("TESTE 3 - Após convertValue:");
+        System.out.println(logData.get("error-message"));
+
+        System.out.println("TESTE 4 - Após writeValueAsString:");
+        System.out.println(json);
 
         // Registra conforme a severidade
         switch (request.severity()) {
